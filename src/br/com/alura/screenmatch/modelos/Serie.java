@@ -6,6 +6,15 @@ public class Serie extends Titulo {
     private boolean lancandoEpisodios;
     private int minutosPorEpisodio;
 
+    public Serie(String nome, int ano){
+        super(nome, ano);
+    }
+
+    @Override
+    public String toString() {
+        return "Serie: " + getNome() + " (" + getAnoDeLancamento() + ")";
+    }
+
     public int getTemporadas() {
         return temporadas;
     }
