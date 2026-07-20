@@ -1,6 +1,9 @@
 package br.com.alura.screenmatch.modelos;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Titulo implements Comparable<Titulo> {
+  //  @SerializedName("Title")
     private String nome;
     private int anoDeLancamento;
     private boolean incluidoNoPlano;
@@ -11,6 +14,15 @@ public class Titulo implements Comparable<Titulo> {
     public Titulo(String nome, int anoDeLancamento){
         this.nome = nome;
         this.anoDeLancamento = anoDeLancamento;
+    }
+
+    public Titulo(TituloOmdb filmeOmdb) {
+        this.nome = filmeOmdb.title();
+        if (filmeOmdb.year().length() > 4) {
+            throw new ErroDeConversaoAnoException("Não consegui converter o ano pq tem mais de 4 caracteres");
+        }
+        this.anoDeLancamento = Integer.valueOf(filmeOmdb.year());
+        this.duracaoEmMinutos = Integer.valueOf(filmeOmdb.runtime().substring(0,3));
     }
 
     public String getNome () {
@@ -39,6 +51,11 @@ public class Titulo implements Comparable<Titulo> {
 
     public void setDuracaoEmMinutos(int duracaoEmMinutos) {
         this.duracaoEmMinutos = duracaoEmMinutos;
+    }
+
+    @Override
+    public String toString() {
+        return "Titulo: " + nome + " (" + anoDeLancamento + ") "  + "Duração: " + duracaoEmMinutos + " min";
     }
 
     public void exibeFichaTecnica(){
